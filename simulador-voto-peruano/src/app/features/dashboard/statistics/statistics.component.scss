@@ -1,0 +1,319 @@
+.dashboard-container {
+  @apply min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pb-20;
+
+  // Header Section
+  .dashboard-header {
+    @apply bg-gradient-to-r from-primary to-blue-700 text-white py-8 px-4 mb-8 shadow-lg;
+
+    .header-content {
+      @apply max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4;
+
+      .header-left {
+        .page-title {
+          @apply text-3xl md:text-4xl font-bold mb-2;
+        }
+
+        .page-subtitle {
+          @apply text-blue-100 flex items-center gap-2;
+
+          .live-indicator {
+            @apply w-2 h-2 bg-green-400 rounded-full animate-pulse;
+          }
+        }
+      }
+
+      .vote-button {
+        @apply flex items-center gap-2 px-6 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-blue-50 transition-colors shadow-md;
+
+        .button-icon {
+          @apply w-5 h-5;
+        }
+      }
+    }
+  }
+
+  // Stats Grid
+  .stats-grid {
+    @apply max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 mb-8;
+
+    .stat-card {
+      @apply bg-white rounded-xl shadow-lg p-6 flex items-center gap-4 transition-transform hover:scale-105;
+
+      .stat-icon {
+        @apply w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0;
+
+        svg {
+          @apply w-8 h-8 text-white;
+        }
+      }
+
+      &.votes .stat-icon {
+        @apply bg-gradient-to-br from-blue-500 to-blue-600;
+      }
+
+      &.users .stat-icon {
+        @apply bg-gradient-to-br from-purple-500 to-purple-600;
+      }
+
+      &.average .stat-icon {
+        @apply bg-gradient-to-br from-green-500 to-green-600;
+      }
+
+      .stat-content {
+        @apply flex-1;
+
+        .stat-label {
+          @apply text-sm text-gray-600 mb-1;
+        }
+
+        .stat-value {
+          @apply text-3xl font-bold text-gray-900 mb-1;
+        }
+
+        .stat-change {
+          @apply text-sm font-medium;
+
+          &.positive {
+            @apply text-green-600;
+          }
+
+          &.neutral {
+            @apply text-gray-600;
+          }
+
+          &.negative {
+            @apply text-red-600;
+          }
+        }
+      }
+    }
+  }
+
+  // Content Grid
+  .content-grid {
+    @apply max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8;
+  }
+
+  // Section Card
+  .section-card {
+    @apply bg-white rounded-xl shadow-lg p-6;
+
+    &.full-width {
+      @apply max-w-7xl mx-auto px-4 w-full lg:col-span-2;
+    }
+
+    .section-header {
+      @apply mb-6;
+
+      .section-title {
+        @apply text-2xl font-bold text-gray-900 mb-1;
+      }
+
+      .section-subtitle {
+        @apply text-sm text-gray-600;
+      }
+    }
+
+    // Candidates List
+    .candidates-list {
+      @apply space-y-4;
+
+      &.compact {
+        @apply space-y-2;
+      }
+
+      .candidate-item {
+        @apply flex items-center gap-4 p-4 rounded-lg border-2 border-gray-200 transition-all hover:border-primary hover:shadow-md;
+
+        &.top-3 {
+          @apply bg-gradient-to-r from-yellow-50 to-white border-yellow-300;
+        }
+
+        .rank {
+          @apply w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 font-bold text-gray-700 flex-shrink-0;
+
+          &.gold {
+            @apply bg-gradient-to-br from-yellow-400 to-yellow-600 text-white;
+          }
+
+          &.silver {
+            @apply bg-gradient-to-br from-gray-300 to-gray-500 text-white;
+          }
+
+          &.bronze {
+            @apply bg-gradient-to-br from-amber-600 to-amber-800 text-white;
+          }
+        }
+
+        .candidate-info {
+          @apply flex-1 min-w-0;
+
+          .candidate-name {
+            @apply font-semibold text-gray-900 mb-1 truncate;
+          }
+
+          .candidate-party {
+            @apply text-sm flex items-center gap-1 truncate;
+
+            .party-dot {
+              @apply w-3 h-3 rounded-full flex-shrink-0;
+            }
+          }
+        }
+
+        .candidate-stats {
+          @apply flex items-center gap-3 flex-shrink-0;
+
+          .vote-count {
+            @apply flex items-center gap-1;
+
+            .votes {
+              @apply font-bold text-gray-900;
+            }
+
+            .trend {
+              @apply text-xl;
+            }
+          }
+
+          .progress-bar {
+            @apply w-24 h-2 bg-gray-200 rounded-full overflow-hidden;
+
+            .progress-fill {
+              @apply h-full transition-all duration-500 ease-out;
+            }
+          }
+
+          .percentage {
+            @apply text-sm font-semibold text-gray-700 w-12 text-right;
+          }
+        }
+
+        .score-badge {
+          @apply px-3 py-1 rounded-full font-bold text-sm;
+        }
+      }
+
+      // Compact Version
+      .candidate-item-compact {
+        @apply flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors;
+
+        .rank-compact {
+          @apply w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 font-bold text-gray-700 text-sm flex-shrink-0;
+        }
+
+        .candidate-info-compact {
+          @apply flex-1 min-w-0;
+
+          .candidate-name-compact {
+            @apply text-sm font-semibold text-gray-900 mb-1 truncate;
+          }
+
+          .score-bar {
+            @apply w-full h-2 bg-gray-200 rounded-full overflow-hidden;
+
+            .score-fill {
+              @apply h-full transition-all duration-500;
+            }
+          }
+        }
+
+        .score-value {
+          @apply text-lg font-bold flex-shrink-0;
+        }
+      }
+    }
+  }
+
+  // Boca de Urna Chart
+  .boca-urna-chart {
+    @apply space-y-4;
+
+    .chart-bar {
+      .bar-label {
+        @apply flex items-center justify-between mb-2;
+
+        .candidate-short-name {
+          @apply font-semibold text-gray-900;
+        }
+
+        .bar-percentage {
+          @apply text-sm font-bold text-gray-600;
+        }
+      }
+
+      .bar-container {
+        @apply w-full bg-gray-200 rounded-full overflow-hidden h-12 relative;
+
+        .bar-fill {
+          @apply h-full flex items-center justify-end px-4 transition-all duration-700 ease-out;
+
+          .bar-value {
+            @apply text-white font-semibold text-sm drop-shadow-lg;
+          }
+        }
+      }
+    }
+  }
+
+  // Disclaimer
+  .disclaimer {
+    @apply max-w-7xl mx-auto px-4 mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded flex items-start gap-3;
+
+    .disclaimer-icon {
+      @apply w-6 h-6 text-yellow-600 flex-shrink-0 mt-0.5;
+    }
+
+    p {
+      @apply text-sm text-gray-700;
+
+      strong {
+        @apply font-bold text-yellow-800;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.candidate-item,
+.candidate-item-compact,
+.chart-bar {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .dashboard-container {
+    .stats-grid {
+      @apply grid-cols-1;
+    }
+
+    .content-grid {
+      @apply grid-cols-1;
+    }
+
+    .candidate-item {
+      @apply flex-wrap;
+
+      .candidate-stats {
+        @apply w-full justify-between;
+
+        .progress-bar {
+          @apply flex-1;
+        }
+      }
+    }
+  }
+}
+
