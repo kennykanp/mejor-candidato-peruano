@@ -1,0 +1,97 @@
+<!-- Landing Page - Pantalla Inicial -->
+<div class="landing-container">
+  
+  <!-- Encabezado Institucional -->
+  <div class="header-institucional">
+    <div class="escudo-peru">
+      <svg class="escudo-icon" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 3.6v5.22c0 4.52-3.13 8.75-8 9.82-4.87-1.07-8-5.3-8-9.82V7.78l8-3.6z"/>
+      </svg>
+    </div>
+    
+    <div class="titulos-oficiales">
+      <h1>JURADO NACIONAL DE ELECCIONES</h1>
+      <h2>ELECCIONES GENERALES 2026</h2>
+      <p>Simulador de Voto Electoral</p>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="contenido-principal">
+    
+    <!-- Información del Simulador -->
+    <div class="info-simulador">
+      <div class="icono-voto">
+        🗳️
+      </div>
+      
+      <h3>Simulador de Cédula Electoral</h3>
+      
+      <p class="descripcion">
+        Simula tu voto en las Elecciones Generales 2026 y descubre la evaluación 
+        de tu candidato basada en 15 criterios de análisis político.
+      </p>
+
+      <div class="caracteristicas">
+        <div class="caracteristica">
+          <div class="icono">📋</div>
+          <span>Cédula Electoral Oficial</span>
+        </div>
+        <div class="caracteristica">
+          <div class="icono">📊</div>
+          <span>Evaluación con 15 Criterios</span>
+        </div>
+        <div class="caracteristica">
+          <div class="icono">⚡</div>
+          <span>Resultado Inmediato</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón Principal -->
+    <div class="accion-principal">
+      <button class="btn-simular" (click)="iniciarSimulacion()">
+        <div class="btn-contenido">
+          <div class="icono-btn">🗳️</div>
+          <div class="texto-btn">
+            <span class="texto-principal">SIMULAR MI VOTO</span>
+            <span class="texto-secundario">Entrar a la cédula electoral</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Información Adicional -->
+    <div class="info-adicional">
+      <div class="aviso">
+        <div class="icono-info">ℹ️</div>
+        <p>
+          <strong>Aviso:</strong> Este es un simulador educativo. 
+          Los resultados no constituyen recomendaciones de voto oficiales.
+        </p>
+      </div>
+      
+      <div class="estadisticas-rapidas">
+        <div class="stat">
+          <div class="numero">{{ totalCandidatos }}</div>
+          <div class="label">Candidatos</div>
+        </div>
+        <div class="stat">
+          <div class="numero">15</div>
+          <div class="label">Criterios</div>
+        </div>
+        <div class="stat">
+          <div class="numero">{{ totalVotos }}</div>
+          <div class="label">Simulaciones</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-landing">
+    <p>© 2026 Simulador de Voto Electoral - Proyecto Educativo</p>
+  </div>
+
+</div>

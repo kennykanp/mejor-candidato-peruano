@@ -1,140 +1,350 @@
-.candidate-card {
-  @apply relative flex items-center gap-4 p-4 bg-white border-2 border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:border-primary hover:shadow-lg;
+/* Cédula Electoral Real - Formato Hoja JNE 2026 */
 
-  &.selected {
-    @apply border-primary border-4 bg-blue-50 shadow-xl;
+.cedula-hoja {
+  @apply relative bg-white cursor-pointer transition-all duration-300 overflow-hidden;
+  
+  /* Efecto de hoja de papel real con perspectiva */
+  width: 100%;
+  min-height: 500px;
+  border: 2px solid #000;
+  border-radius: 0;
+  
+  /* Múltiples sombras para efecto 3D realista */
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  
+  /* Textura de papel sutil */
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120,119,198,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,119,198,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120,219,226,0.02) 0%, transparent 50%),
+    linear-gradient(135deg, #fefefe 0%, #fafafa 100%);
+  
+  /* Layout en columnas */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto auto;
+  grid-template-areas: 
+    "numero continuacion"
+    "organizacion continuacion"
+    "simbolo continuacion"
+    "foto continuacion"
+    "nombre continuacion"
+    "voto continuacion";
+  
+  padding: 20px;
+  gap: 16px;
+  
+  /* Efecto hover - hoja se levanta */
+  &:hover {
+    box-shadow: 
+      0 2px 6px rgba(0, 0, 0, 0.15),
+      0 4px 12px rgba(0, 0, 0, 0.1),
+      0 8px 24px rgba(0, 0, 0, 0.08),
+      0 16px 48px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transform: translateY(-4px) rotateX(1deg);
   }
 
   &:focus {
-    @apply outline-none ring-2 ring-primary ring-offset-2;
+    outline: none;
+    box-shadow: 
+      0 0 0 3px rgba(37, 99, 235, 0.2),
+      0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
-  // Party Logo
-  .party-logo {
-    @apply flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden;
+  /* Estado seleccionado */
+  &.cedula-selected {
+    border-color: #c62828;
+    border-width: 3px;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(198, 40, 40, 0.03) 0%, transparent 50%),
+      linear-gradient(135deg, #fffef9 0%, #fefcf7 100%);
     
-    .logo-image {
-      @apply w-full h-full object-cover;
+    box-shadow: 
+      0 0 0 4px rgba(198, 40, 40, 0.15),
+      0 4px 16px rgba(198, 40, 40, 0.2),
+      0 8px 32px rgba(198, 40, 40, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Número de Lista */
+.numero-lista {
+  grid-area: numero;
+  @apply text-center border-b-2 border-black pb-3;
+
+  font-size: 36px;
+  font-weight: 900;
+  font-family: 'Arial Black', 'Arial', sans-serif;
+  color: #000;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Organización Política */
+.organizacion-politica {
+  grid-area: organizacion;
+  @apply text-center py-3 text-sm font-bold text-black uppercase border-b border-gray-300;
+  
+  line-height: 1.4;
+  letter-spacing: 0.8px;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Símbolo del Partido */
+.simbolo-container {
+  grid-area: simbolo;
+  @apply flex justify-center py-4 border-b border-gray-300;
+
+  .simbolo-partido {
+    width: 120px;
+    height: 120px;
+    @apply border-2 border-black bg-white p-3 object-contain;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Fotografía del Candidato */
+.foto-candidato-container {
+  grid-area: foto;
+  @apply flex justify-center py-4 border-b border-gray-300;
+
+  .foto-candidato {
+    width: 160px;
+    height: 200px;
+    @apply border-2 border-black bg-gray-50 object-cover;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Nombre del Candidato */
+.nombre-candidato {
+  grid-area: nombre;
+  @apply text-center py-3 text-base font-bold text-black uppercase border-b border-gray-300;
+  
+  line-height: 1.3;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  letter-spacing: 0.5px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Casilla de Votación */
+.casilla-votacion {
+  grid-area: voto;
+  @apply flex justify-center items-center pt-4;
+
+  .circulo-voto {
+    @apply flex items-center justify-center bg-white transition-all duration-300;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #000;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+
+    &.circulo-marcado {
+      @apply bg-white;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
     }
   }
+}
 
-  // Candidate Photo
-  .candidate-photo {
-    @apply flex-shrink-0 w-20 h-24 rounded-md overflow-hidden bg-gray-100 border border-gray-300;
-    
-    .photo-image {
-      @apply w-full h-full object-cover;
-    }
+/* Animación del Aspa */
+.aspa-animada {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  .aspa-stroke {
+    stroke-dasharray: 33.94;
+    stroke-dashoffset: 33.94;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  // Candidate Info
-  .candidate-info {
-    @apply flex-1 min-w-0;
+  .aspa-line-1 {
+    animation: drawAspaLine1 0.5s ease-out forwards;
+  }
 
-    .candidate-name {
-      @apply text-lg font-bold text-gray-900 mb-1 line-clamp-2 uppercase;
+  .aspa-line-2 {
+    animation: drawAspaLine2 0.5s ease-out 0.4s forwards;
+  }
+}
+
+@keyframes drawAspaLine1 {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawAspaLine2 {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Continuación hacia otras columnas */
+.continuacion-columnas {
+  grid-area: continuacion;
+  @apply flex items-stretch;
+  
+  width: 200px;
+  height: 100%;
+  position: relative;
+  margin-left: 20px;
+
+  .linea-separadora {
+    width: 2px;
+    @apply bg-gray-400;
+    flex-shrink: 0;
+  }
+
+  .columna-placeholder {
+    @apply flex flex-col items-center justify-center px-4 py-6;
+    flex: 1;
+    opacity: 0.6;
+
+    .columna-titulo {
+      @apply text-xs font-bold text-gray-600 uppercase mb-4;
       letter-spacing: 0.5px;
     }
 
-    .party-name {
-      @apply flex items-center gap-2 text-sm font-medium text-gray-700 mb-2;
+    .columna-content {
+      @apply flex flex-col items-center gap-3;
 
-      .party-color-dot {
-        @apply w-3 h-3 rounded-full flex-shrink-0;
-      }
-    }
-
-    .vice-presidents {
-      @apply mt-2 pt-2 border-t border-gray-200;
-
-      .vice-label {
-        @apply text-xs font-semibold text-gray-500 uppercase mb-1;
+      .placeholder-box {
+        width: 40px;
+        height: 40px;
+        @apply bg-gray-200 border border-gray-400;
       }
 
-      .vice-name {
-        @apply text-xs text-gray-600 mb-0.5;
-      }
-    }
-
-    .score-badge {
-      @apply inline-flex items-center gap-2 px-3 py-1 rounded-full mt-2;
-
-      .score-value {
-        @apply text-lg font-bold;
-      }
-
-      .score-label {
-        @apply text-xs text-gray-600;
+      .placeholder-text {
+        width: 60px;
+        height: 8px;
+        @apply bg-gray-200;
       }
     }
   }
 
-  // Checkbox
-  .checkbox-container {
-    @apply flex-shrink-0;
-
-    .custom-checkbox {
-      @apply w-8 h-8 rounded border-2 border-gray-400 flex items-center justify-center transition-all duration-200;
-
-      &.checked {
-        @apply bg-primary border-primary;
-
-        .check-icon {
-          @apply w-6 h-6 text-white;
-        }
-      }
-    }
+  /* Efecto de desvanecimiento */
+  .fade-out {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8));
+    pointer-events: none;
   }
 }
 
-// Responsive adjustments
+/* Responsive Mobile */
 @media (max-width: 640px) {
-  .candidate-card {
-    @apply flex-col items-start gap-3 p-3;
+  .cedula-hoja {
+    min-height: 400px;
+    padding: 16px;
+    
+    /* En móvil, ocultar columnas adicionales */
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "numero"
+      "organizacion"
+      "simbolo"
+      "foto"
+      "nombre"
+      "voto";
+  }
 
-    .party-logo {
-      @apply w-12 h-12;
-    }
+  .continuacion-columnas {
+    display: none;
+  }
 
-    .candidate-photo {
-      @apply w-16 h-20;
-    }
+  .numero-lista {
+    font-size: 28px;
+  }
 
-    .candidate-info {
-      .candidate-name {
-        @apply text-base;
-      }
+  .simbolo-container .simbolo-partido {
+    width: 100px;
+    height: 100px;
+  }
 
-      .party-name {
-        @apply text-xs;
-      }
+  .foto-candidato-container .foto-candidato {
+    width: 140px;
+    height: 175px;
+  }
 
-      .vice-presidents {
-        .vice-name {
-          @apply text-xs;
-        }
-      }
-    }
+  .organizacion-politica {
+    @apply text-xs min-h-10;
+  }
 
-    .checkbox-container {
-      @apply absolute top-3 right-3;
-    }
+  .nombre-candidato {
+    @apply text-sm;
+  }
+
+  .casilla-votacion .circulo-voto {
+    width: 50px;
+    height: 50px;
+  }
+
+  .aspa-animada {
+    width: 32px;
+    height: 32px;
   }
 }
 
-// Animation for card selection
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 1;
+/* Desktop - Layout horizontal */
+@media (min-width: 1024px) {
+  .simbolo-container .simbolo-partido {
+    width: 140px;
+    height: 140px;
   }
-  100% {
-    transform: scale(1.2);
+
+  .foto-candidato-container .foto-candidato {
+    width: 180px;
+    height: 225px;
+  }
+
+  .continuacion-columnas {
+    width: 250px;
+  }
+}
+
+/* Animación de aparición */
+@keyframes hojaAppear {
+  from {
     opacity: 0;
+    transform: translateY(20px) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
   }
 }
 
-.candidate-card.selected {
-  animation: pulse-ring 0.6s ease-out;
+.cedula-hoja {
+  animation: hojaAppear 0.6s ease-out;
 }
 
+/* Efecto de papel al scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .cedula-hoja:hover {
+    animation: paperFloat 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes paperFloat {
+  from {
+    transform: translateY(-4px) rotateX(1deg);
+  }
+  to {
+    transform: translateY(-2px) rotateX(0.5deg);
+  }
+}

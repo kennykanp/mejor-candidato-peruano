@@ -1,165 +1,470 @@
-.candidate-list-container {
-  @apply min-h-screen bg-gray-50 pb-32;
+/* Cédula Electoral Oficial con Efecto Flotante */
 
-  // Header
-  .list-header {
-    @apply bg-gradient-to-r from-primary to-blue-700 text-white py-8 px-4 mb-6 shadow-lg;
+.cedula-oficial-container {
+  @apply min-h-screen;
+  
+  /* Fondo oficial más formal */
+  background: 
+    linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%),
+    repeating-linear-gradient(
+      0deg, transparent, transparent 25px, 
+      rgba(148, 163, 184, 0.02) 25px, 
+      rgba(148, 163, 184, 0.02) 26px
+    );
+  
+  font-family: 'Arial', 'Helvetica', sans-serif;
+}
 
-    .title {
-      @apply text-3xl md:text-4xl font-bold text-center mb-2;
+/* Encabezado Oficial JNE */
+.encabezado-jne {
+  @apply bg-white shadow-xl border-b-4 border-red-600 relative z-50;
+
+  .header-jne-content {
+    @apply max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6;
+
+    .escudo-peru {
+      @apply flex-shrink-0;
+
+      .escudo-svg {
+        @apply w-20 h-20 md:w-24 md:h-24 text-red-600;
+        filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.3));
+      }
     }
 
-    .subtitle {
-      @apply text-lg md:text-xl text-center text-blue-100 max-w-3xl mx-auto;
-    }
+    .titulos-jne {
+      @apply flex-1 text-center;
 
-    .rate-limit-info {
-      @apply flex items-center justify-center gap-2 mt-4 px-4 py-2 bg-white/20 rounded-lg max-w-md mx-auto text-sm;
-
-      &.warning {
-        @apply bg-yellow-400/30 text-yellow-100;
+      .titulo-principal {
+        @apply text-xl md:text-2xl lg:text-3xl font-black text-gray-900 uppercase mb-2;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
 
-      .icon {
-        @apply w-5 h-5 flex-shrink-0;
-      }
-    }
-  }
-
-  // Loading State
-  .loading-container {
-    @apply flex flex-col items-center justify-center py-20;
-
-    .spinner {
-      @apply w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4;
-    }
-
-    .loading-text {
-      @apply text-gray-600 text-lg;
-    }
-  }
-
-  // Error State
-  .error-container {
-    @apply flex flex-col items-center justify-center py-20 px-4;
-
-    .error-icon {
-      @apply w-16 h-16 text-danger mb-4;
-    }
-
-    .error-text {
-      @apply text-gray-700 text-lg mb-4 text-center;
-    }
-
-    .retry-button {
-      @apply px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition-colors;
-    }
-  }
-
-  // Candidates Grid
-  .candidates-grid {
-    @apply max-w-4xl mx-auto px-4 space-y-4;
-
-    .cedula-header {
-      @apply bg-white border-2 border-gray-300 rounded-lg p-4 mb-6 text-center;
-
-      h2 {
-        @apply text-xl md:text-2xl font-bold text-gray-900 uppercase tracking-wide;
+      .titulo-secundario {
+        @apply text-base md:text-lg lg:text-xl font-bold text-red-600 uppercase mb-2;
+        letter-spacing: 1px;
       }
 
-      .cedula-subtitle {
-        @apply text-sm text-gray-600 mt-1;
+      .titulo-cedula {
+        @apply text-lg md:text-xl font-bold text-gray-800 uppercase mb-1;
+        letter-spacing: 1px;
+      }
+
+      .subtitulo {
+        @apply text-sm md:text-base text-gray-600 font-semibold;
+      }
+    }
+
+    .info-oficial {
+      @apply flex-shrink-0 text-center md:text-right;
+
+      .codigo-cedula {
+        @apply text-sm font-bold text-gray-700 mb-1;
+      }
+
+      .fecha-eleccion {
+        @apply text-xs font-semibold text-red-600;
       }
     }
   }
 
-  // Confirm Container (Sticky Bottom)
-  .confirm-container {
-    @apply fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-300 shadow-2xl transform transition-transform duration-300 translate-y-full z-50;
+  .nav-actions {
+    @apply absolute top-4 left-4;
 
-    &.visible {
-      @apply translate-y-0;
-    }
+    .btn-regresar {
+      @apply inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-colors duration-200;
 
-    .confirm-inner {
-      @apply max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4;
-
-      .selected-info {
-        @apply flex items-center gap-2 text-success font-medium;
-
-        .check-icon {
-          @apply w-6 h-6;
-        }
+      .icon-back {
+        @apply w-4 h-4;
       }
-
-      .confirm-button {
-        @apply flex items-center gap-2 px-8 py-3 bg-primary text-white font-bold rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl;
-
-        .button-spinner {
-          @apply w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin;
-        }
-
-        .arrow-icon {
-          @apply w-5 h-5;
-        }
-      }
-    }
-  }
-
-  // Empty State
-  .empty-container {
-    @apply flex flex-col items-center justify-center py-20 px-4;
-
-    .empty-icon {
-      @apply w-16 h-16 text-gray-400 mb-4;
-    }
-
-    .empty-text {
-      @apply text-gray-600 text-lg;
     }
   }
 }
 
-// Responsive Adjustments
-@media (max-width: 640px) {
-  .candidate-list-container {
-    .list-header {
-      @apply py-6 px-3;
+/* Estados de carga/error */
+.loading, .error, .empty {
+  @apply flex flex-col items-center justify-center py-20;
 
-      .title {
-        @apply text-2xl;
+  .spinner {
+    @apply w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4;
+  }
+
+  button {
+    @apply mt-4 px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700;
+  }
+}
+
+/* Wrapper de Cédula Flotante */
+.cedula-flotante-wrapper {
+  @apply flex justify-center items-start py-12 px-4;
+  perspective: 1200px;
+}
+
+/* Cédula Principal Flotante */
+.cedula-flotante {
+  @apply bg-white max-w-4xl w-full relative;
+  
+  /* Efecto flotante con múltiples sombras */
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.1),
+    0 20px 48px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  
+  border: 3px solid #1f2937;
+  border-radius: 0;
+  
+  /* Textura de papel oficial */
+  background: 
+    linear-gradient(135deg, #ffffff 0%, #fefefe 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(0, 0, 0, 0.005) 1px,
+      rgba(0, 0, 0, 0.005) 2px
+    );
+
+  /* Animación de entrada flotante */
+  animation: floatIn 1s ease-out;
+  transform-style: preserve-3d;
+
+  &:hover {
+    box-shadow: 
+      0 15px 35px rgba(0, 0, 0, 0.12),
+      0 25px 60px rgba(0, 0, 0, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    
+    transform: translateY(-5px);
+  }
+}
+
+/* Rate Limit en la Cédula */
+.rate-info-cedula {
+  @apply flex items-center gap-2 bg-blue-50 border border-blue-200 rounded p-3 mb-6 mx-6 mt-6;
+
+  &.warning {
+    @apply bg-yellow-50 border-yellow-200 text-yellow-800;
+  }
+
+  .rate-icon {
+    @apply text-lg flex-shrink-0;
+  }
+}
+
+/* Instrucciones en la Cédula */
+.instrucciones-cedula {
+  @apply bg-yellow-50 border-l-4 border-yellow-600 p-4 mx-6 mb-6;
+
+  h4 {
+    @apply font-black text-gray-900 uppercase text-sm mb-2;
+    letter-spacing: 1px;
+  }
+
+  p {
+    @apply text-sm text-gray-700 font-semibold leading-relaxed;
+  }
+}
+
+/* Lista de Candidatos en la Cédula */
+.candidatos-en-cedula {
+  @apply px-6;
+}
+
+/* Candidato Simple (manteniendo el diseño anterior pero dentro de la cédula) */
+.candidato-simple {
+  @apply border-2 border-gray-400 shadow-sm mb-4 flex items-center transition-all duration-200;
+  
+  height: 70px;
+  
+  /* Fondo celeste rayado uniforme */
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      #bfdbfe 0px,
+      #bfdbfe 8px,
+      #dbeafe 8px,
+      #dbeafe 16px
+    ),
+    linear-gradient(to right, #93c5fd, #bfdbfe);
+
+  &.selected {
+    @apply border-blue-600 shadow-lg;
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        #93c5fd 0px,
+        #93c5fd 8px,
+        #bfdbfe 8px,
+        #bfdbfe 16px
+      ),
+      linear-gradient(to right, #60a5fa, #93c5fd);
+    
+    transform: translateX(8px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+  }
+
+  &:hover {
+    @apply shadow-md;
+    transform: translateY(-1px);
+    
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        #a3d2fe 0px,
+        #a3d2fe 8px,
+        #c3e2fe 8px,
+        #c3e2fe 16px
+      ),
+      linear-gradient(to right, #7bb3f7, #a3d2fe);
+  }
+}
+
+/* Rectángulo del Partido */
+.partido-box {
+  @apply flex-1 h-full flex flex-col justify-center px-6;
+  background: transparent;
+
+  .partido-nombre {
+    @apply font-bold text-sm leading-tight text-gray-900;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+
+  .partido-siglas {
+    @apply font-black text-lg text-gray-900;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Símbolo del Partido */
+.simbolo {
+  @apply w-16 h-16 bg-white border-2 border-gray-700 flex items-center justify-center cursor-pointer relative overflow-hidden transition-all duration-200 hover:border-gray-900 hover:shadow-lg;
+
+  .simbolo-contenido {
+    @apply font-black text-lg text-gray-800;
+  }
+
+  &.marcado {
+    @apply border-blue-600;
+  }
+
+  .aspa {
+    @apply absolute inset-0 flex items-center justify-center bg-white bg-opacity-80;
+
+    svg {
+      @apply w-10 h-10;
+
+      .linea1, .linea2 {
+        stroke-dasharray: 33.94;
+        stroke-dashoffset: 33.94;
+        stroke-linecap: round;
       }
 
-      .subtitle {
+      .linea1 {
+        animation: dibujar1 0.4s ease-out forwards;
+      }
+
+      .linea2 {
+        animation: dibujar2 0.4s ease-out 0.3s forwards;
+      }
+    }
+  }
+}
+
+/* Foto del Candidato */
+.foto {
+  @apply w-16 h-16 bg-gray-200 border-2 border-gray-700 cursor-pointer relative overflow-hidden transition-all duration-200 hover:border-gray-900 hover:shadow-lg;
+
+  img {
+    @apply w-full h-full object-cover;
+  }
+
+  &.marcado {
+    @apply border-blue-600;
+  }
+
+  .aspa {
+    @apply absolute inset-0 flex items-center justify-center bg-black bg-opacity-30;
+
+    svg {
+      @apply w-10 h-10;
+
+      .linea1, .linea2 {
+        stroke-dasharray: 33.94;
+        stroke-dashoffset: 33.94;
+        stroke-linecap: round;
+      }
+
+      .linea1 {
+        animation: dibujar1 0.4s ease-out forwards;
+      }
+
+      .linea2 {
+        animation: dibujar2 0.4s ease-out 0.3s forwards;
+      }
+    }
+  }
+}
+
+/* Pie de la Cédula */
+.pie-cedula {
+  @apply border-t-2 border-gray-800 bg-gray-50 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 mt-6;
+
+  .aviso-cedula {
+    @apply text-xs text-gray-700 flex-1;
+    line-height: 1.4;
+  }
+
+  .sello-jne {
+    @apply text-center;
+
+    span {
+      @apply block text-xs font-bold text-gray-800;
+      &:first-child {
+        @apply text-red-600;
+      }
+    }
+  }
+}
+
+/* Botón de Confirmación */
+.confirm-box {
+  @apply bg-white border-2 border-green-600 rounded-lg shadow-lg p-6 mt-8 mx-4 text-center;
+
+  p {
+    @apply text-lg mb-4;
+  }
+
+  .botones {
+    @apply flex flex-col md:flex-row justify-center gap-4;
+
+    .cancelar {
+      @apply px-6 py-3 bg-gray-500 text-white font-bold rounded hover:bg-gray-600;
+    }
+
+    .confirmar {
+      @apply px-8 py-3 bg-green-600 text-white font-bold rounded hover:bg-green-700 disabled:opacity-50;
+    }
+  }
+}
+
+/* Animaciones */
+@keyframes dibujar1 {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dibujar2 {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) rotateX(10deg) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) rotateX(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* Responsive Mobile */
+@media (max-width: 640px) {
+  .encabezado-jne .header-jne-content {
+    @apply px-4 py-6 flex-col gap-4;
+
+    .titulos-jne {
+      .titulo-principal {
+        @apply text-lg;
+      }
+
+      .titulo-secundario {
+        @apply text-sm;
+      }
+
+      .titulo-cedula {
         @apply text-base;
       }
-    }
 
-    .confirm-container .confirm-inner {
-      @apply flex-col items-stretch;
-
-      .selected-info {
-        @apply justify-center text-sm;
-      }
-
-      .confirm-button {
-        @apply w-full justify-center;
+      .subtitulo {
+        @apply text-xs;
       }
     }
   }
-}
 
-// Animation for confirm button
-@keyframes slide-up {
-  from {
-    transform: translateY(100%);
+  .cedula-flotante-wrapper {
+    @apply py-6 px-2;
   }
-  to {
-    transform: translateY(0);
+
+  .candidato-simple {
+    height: 60px;
+    
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        #bfdbfe 0px,
+        #bfdbfe 6px,
+        #dbeafe 6px,
+        #dbeafe 12px
+      ),
+      linear-gradient(to right, #93c5fd, #bfdbfe);
+  }
+
+  .partido-box {
+    @apply px-4;
+
+    .partido-nombre {
+      @apply text-xs;
+    }
+
+    .partido-siglas {
+      @apply text-base;
+    }
+  }
+
+  .simbolo, .foto {
+    @apply w-14 h-14;
+  }
+
+  .simbolo .simbolo-contenido {
+    @apply text-base;
+  }
+
+  .instrucciones-cedula, .rate-info-cedula {
+    @apply mx-4;
+  }
+
+  .candidatos-en-cedula {
+    @apply px-4;
+  }
+
+  .pie-cedula {
+    @apply px-4 flex-col;
   }
 }
 
-.confirm-container.visible {
-  animation: slide-up 0.3s ease-out;
+/* Efecto de papel con sombra interna sutil */
+.cedula-flotante::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
 }
 
+/* Asegurar que el contenido esté por encima del overlay */
+.cedula-flotante > * {
+  position: relative;
+  z-index: 2;
+}

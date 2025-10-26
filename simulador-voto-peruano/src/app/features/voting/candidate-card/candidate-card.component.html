@@ -1,66 +1,85 @@
+<!-- Cédula Electoral Simplificada - Formato Real JNE 2026 -->
 <div 
-  class="candidate-card"
-  [class.selected]="selected"
+  class="cedula-hoja"
+  [class.cedula-selected]="selected"
   (click)="onCardClick()"
   role="button"
   tabindex="0"
-  [attr.aria-label]="'Votar por ' + candidate.fullName"
->
-  <!-- Party Logo -->
-  <div class="party-logo" [style.background-color]="candidate.party.color + '20'">
-    <img 
-      [src]="candidate.party.logo" 
-      [alt]="candidate.party.name + ' logo'"
-      class="logo-image"
-    />
+  [attr.aria-label]="'Votar por ' + candidate.fullName">
+  
+  <!-- Número de Lista -->
+  <div class="numero-lista">
+    {{ getListNumber() }}
   </div>
 
-  <!-- Candidate Photo -->
-  <div class="candidate-photo">
+  <!-- Organización Política -->
+  <div class="organizacion-politica">
+    {{ candidate.party.name }}
+  </div>
+
+  <!-- Símbolo del Partido -->
+  <div class="simbolo-container">
+    <img 
+      [src]="candidate.party.logo" 
+      [alt]="'Símbolo ' + candidate.party.name"
+      class="simbolo-partido">
+  </div>
+
+  <!-- Fotografía del Candidato -->
+  <div class="foto-candidato-container">
     <img 
       [src]="candidate.photo" 
       [alt]="candidate.fullName"
-      class="photo-image"
-    />
+      class="foto-candidato">
   </div>
 
-  <!-- Candidate Info -->
-  <div class="candidate-info">
-    <h3 class="candidate-name">{{ candidate.fullName }}</h3>
-    
-    <p class="party-name">
-      <span class="party-color-dot" [style.background-color]="candidate.party.color"></span>
-      {{ candidate.party.name }}
-    </p>
-
-    @if (vicePresidents) {
-      <div class="vice-presidents">
-        <p class="vice-label">Vicepresidentes:</p>
-        <p class="vice-name">1. {{ vicePresidents.vice1?.fullName || 'Por confirmar' }}</p>
-        <p class="vice-name">2. {{ vicePresidents.vice2?.fullName || 'Por confirmar' }}</p>
-      </div>
-    }
-
-    <!-- Score Badge -->
-    @if (candidate.evaluation) {
-      <div class="score-badge" [ngClass]="scoreBgColor">
-        <span class="score-value" [ngClass]="scoreColor">
-          {{ candidate.evaluation.totalScore }}%
-        </span>
-        <span class="score-label">Evaluación</span>
-      </div>
-    }
+  <!-- Nombre del Candidato -->
+  <div class="nombre-candidato">
+    {{ candidate.fullName }}
   </div>
 
-  <!-- Checkbox -->
-  <div class="checkbox-container">
-    <div class="custom-checkbox" [class.checked]="selected">
+  <!-- Casilla de Votación con Aspa Animada -->
+  <div class="casilla-votacion">
+    <div class="circulo-voto" [class.circulo-marcado]="selected">
       @if (selected) {
-        <svg class="check-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        <!-- Aspa dibujándose (X) con animación -->
+        <svg class="aspa-animada" viewBox="0 0 40 40" fill="none">
+          <path 
+            class="aspa-stroke aspa-line-1" 
+            d="M 8,8 L 32,32" 
+            stroke="#000" 
+            stroke-width="3" 
+            stroke-linecap="round"/>
+          <path 
+            class="aspa-stroke aspa-line-2" 
+            d="M 32,8 L 8,32" 
+            stroke="#000" 
+            stroke-width="3" 
+            stroke-linecap="round"/>
         </svg>
       }
     </div>
   </div>
-</div>
 
+  <!-- Líneas de continuidad hacia la derecha (otras columnas) -->
+  <div class="continuacion-columnas">
+    <div class="linea-separadora"></div>
+    <div class="columna-placeholder">
+      <span class="columna-titulo">COLUMNA 2</span>
+      <div class="columna-content">
+        <div class="placeholder-box"></div>
+        <div class="placeholder-text"></div>
+      </div>
+    </div>
+    <div class="linea-separadora"></div>
+    <div class="columna-placeholder">
+      <span class="columna-titulo">COLUMNA 3</span>
+      <div class="columna-content">
+        <div class="placeholder-box"></div>
+        <div class="placeholder-text"></div>
+      </div>
+    </div>
+    <div class="fade-out"></div>
+  </div>
+
+</div>

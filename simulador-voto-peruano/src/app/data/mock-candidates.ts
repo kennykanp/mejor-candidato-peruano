@@ -81,7 +81,8 @@ export const MOCK_CANDIDATES: Candidate[] = [
     metadata: {
       createdAt: '2025-11-01T00:00:00Z',
       updatedAt: '2025-12-15T10:00:00Z',
-      verified: true
+      verified: true,
+      listNumber: '01'
     }
   },
   {

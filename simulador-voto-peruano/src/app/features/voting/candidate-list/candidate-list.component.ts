@@ -112,5 +112,65 @@ export class CandidateListComponent implements OnInit {
   getRateLimitInfo() {
     return this.voteService.checkRateLimit();
   }
+
+  /**
+   * Obtiene el nombre del candidato seleccionado
+   */
+  getSelectedCandidateName(): string {
+    const selectedId = this.selectedCandidateId();
+    if (!selectedId) return '';
+    
+    const candidate = this.candidates().find(c => c.candidateId === selectedId);
+    return candidate ? candidate.fullName : '';
+  }
+
+  /**
+   * Limpia la selección actual
+   */
+  clearSelection(): void {
+    this.selectedCandidateId.set(null);
+  }
+
+  /**
+   * Obtiene el número de lista del candidato
+   */
+  getListNumber(candidate: Candidate): string {
+    if (candidate.metadata?.listNumber) {
+      return candidate.metadata.listNumber;
+    }
+    // Fallback: extraer número del candidateId
+    const match = candidate.candidateId.match(/\d+/);
+    if (match) {
+      return match[0].padStart(2, '0');
+    }
+    return '01';
+  }
+
+  /**
+   * Obtiene la clase CSS para el fondo del score
+   */
+  getScoreBgClass(score: number): string {
+    if (score >= 80) return 'bg-green';
+    if (score >= 60) return 'bg-blue';
+    if (score >= 40) return 'bg-yellow';
+    return 'bg-red';
+  }
+
+  /**
+   * Obtiene la clase CSS para el texto del score
+   */
+  getScoreTextClass(score: number): string {
+    if (score >= 80) return 'text-green';
+    if (score >= 60) return 'text-blue';
+    if (score >= 40) return 'text-yellow';
+    return 'text-red';
+  }
+
+  /**
+   * Regresar a la pantalla de inicio
+   */
+  regresarInicio(): void {
+    this.router.navigate(['/']);
+  }
 }
 

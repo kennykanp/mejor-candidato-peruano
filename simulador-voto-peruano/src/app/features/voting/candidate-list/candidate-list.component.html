@@ -1,97 +1,173 @@
-<div class="candidate-list-container">
-  <!-- Header -->
-  <div class="list-header">
-    <h1 class="title">Simulador de Voto Electoral Perú 2026</h1>
-    <p class="subtitle">Elige tu candidato presidencial y descubre si es una buena elección</p>
-    
-    <!-- Rate Limit Info -->
-    @if (getRateLimitInfo(); as rateLimit) {
-      <div class="rate-limit-info" [class.warning]="!rateLimit.isAllowed">
-        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+<!-- Cédula Electoral Oficial Flotante -->
+<div class="cedula-oficial-container">
+  
+  <!-- Encabezado Oficial JNE -->
+  <div class="encabezado-jne">
+    <div class="header-jne-content">
+      <!-- Escudo del Perú -->
+      <div class="escudo-peru">
+        <svg class="escudo-svg" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 3.6v5.22c0 4.52-3.13 8.75-8 9.82-4.87-1.07-8-5.3-8-9.82V7.78l8-3.6z"/>
         </svg>
-        <span>{{ rateLimit.message }}</span>
       </div>
-    }
-  </div>
+      
+      <!-- Títulos Oficiales -->
+      <div class="titulos-jne">
+        <h1 class="titulo-principal">JURADO NACIONAL DE ELECCIONES</h1>
+        <h2 class="titulo-secundario">ELECCIONES GENERALES 2026</h2>
+        <h3 class="titulo-cedula">CÉDULA DE SUFRAGIO</h3>
+        <p class="subtitulo">PRESIDENCIA Y VICEPRESIDENCIAS DE LA REPÚBLICA</p>
+      </div>
 
-  <!-- Loading State -->
-  @if (loading()) {
-    <div class="loading-container">
-      <div class="spinner"></div>
-      <p class="loading-text">Cargando candidatos...</p>
+      <!-- Información Adicional -->
+      <div class="info-oficial">
+        <div class="codigo-cedula">N° 001-2026-JNE</div>
+        <div class="fecha-eleccion">DOMINGO 11 DE ABRIL DE 2026</div>
+      </div>
     </div>
-  }
 
-  <!-- Error State -->
-  @if (error()) {
-    <div class="error-container">
-      <svg class="error-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      <p class="error-text">{{ error() }}</p>
-      <button class="retry-button" (click)="loadCandidates()">
-        Reintentar
+    <!-- Botón Regresar -->
+    <div class="nav-actions">
+      <button class="btn-regresar" (click)="regresarInicio()">
+        <svg class="icon-back" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Regresar
       </button>
     </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando candidatos...</p>
+    </div>
   }
 
-  <!-- Candidates List -->
-  @if (!loading() && !error() && candidates().length > 0) {
-    <div class="candidates-grid">
-      <div class="cedula-header">
-        <h2>PRESIDENCIA Y VICEPRESIDENCIAS</h2>
-        <p class="cedula-subtitle">Marca tu preferencia con un solo click</p>
-      </div>
-
-      @for (candidate of candidates(); track candidate.candidateId) {
-        <app-candidate-card 
-          [candidate]="candidate"
-          [selected]="selectedCandidateId() === candidate.candidateId"
-          (candidateSelected)="onCandidateSelected($event)"
-        />
-      }
-    </div>
-
-    <!-- Confirm Button (Sticky) -->
-    <div class="confirm-container" [class.visible]="hasSelection()">
-      <div class="confirm-inner">
-        @if (selectedCandidateId()) {
-          <div class="selected-info">
-            <svg class="check-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
-            <span>Candidato seleccionado</span>
-          </div>
-        }
-        
-        <button 
-          class="confirm-button"
-          [disabled]="!hasSelection() || submitting()"
-          (click)="onConfirmVote()"
-        >
-          @if (submitting()) {
-            <div class="button-spinner"></div>
-            <span>Procesando...</span>
-          } @else {
-            <span>Confirmar Voto</span>
-            <svg class="arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          }
-        </button>
-      </div>
+  <!-- Error -->
+  @if (error()) {
+    <div class="error">
+      <p>{{ error() }}</p>
+      <button (click)="loadCandidates()">Reintentar</button>
     </div>
   }
 
   <!-- Empty State -->
   @if (!loading() && !error() && candidates().length === 0) {
-    <div class="empty-container">
-      <svg class="empty-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-      </svg>
-      <p class="empty-text">No hay candidatos disponibles</p>
+    <div class="empty">
+      <p>No hay candidatos disponibles</p>
     </div>
   }
-</div>
 
+  <!-- Cédula Flotante -->
+  @if (!loading() && !error() && candidates().length > 0) {
+    <div class="cedula-flotante-wrapper">
+      
+      <!-- Cédula Principal (Flotante) -->
+      <div class="cedula-flotante">
+        
+        <!-- Rate Limit Info -->
+        @if (getRateLimitInfo(); as rateLimit) {
+          <div class="rate-info-cedula" [class.warning]="!rateLimit.isAllowed">
+            <span class="rate-icon">ℹ️</span>
+            {{ rateLimit.message }}
+          </div>
+        }
+
+        <!-- Instrucciones en la Cédula -->
+        <div class="instrucciones-cedula">
+          <h4>INSTRUCCIONES:</h4>
+          <p>Marque con un aspa (X) el símbolo o la fotografía del candidato de su preferencia</p>
+        </div>
+
+        <!-- Lista de Candidatos en la Cédula -->
+        <div class="candidatos-en-cedula">
+          @for (candidate of candidates(); track candidate.candidateId) {
+            <div class="candidato-simple" 
+                 [class.selected]="selectedCandidateId() === candidate.candidateId">
+              
+              <!-- Rectángulo del Partido (fondo celeste rayado uniforme) -->
+              <div class="partido-box">
+                <div class="partido-nombre">{{ candidate.party.name }}</div>
+                <div class="partido-siglas">{{ candidate.party.shortName || 'PP' }}</div>
+              </div>
+
+              <!-- Símbolo (clickeable) -->
+              <div class="simbolo" 
+                   (click)="onCandidateSelected(candidate.candidateId)"
+                   [class.marcado]="selectedCandidateId() === candidate.candidateId">
+                
+                <div class="simbolo-contenido">
+                  {{ candidate.party.shortName || 'PP' }}
+                </div>
+                
+                <!-- Aspa sobre símbolo -->
+                @if (selectedCandidateId() === candidate.candidateId) {
+                  <div class="aspa">
+                    <svg viewBox="0 0 40 40">
+                      <path class="linea1" d="M 8,8 L 32,32" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+                      <path class="linea2" d="M 32,8 L 8,32" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                }
+              </div>
+
+              <!-- Foto (clickeable) -->
+              <div class="foto" 
+                   (click)="onCandidateSelected(candidate.candidateId)"
+                   [class.marcado]="selectedCandidateId() === candidate.candidateId">
+                
+                <img [src]="candidate.photo" [alt]="candidate.fullName">
+                
+                <!-- Aspa sobre foto -->
+                @if (selectedCandidateId() === candidate.candidateId) {
+                  <div class="aspa">
+                    <svg viewBox="0 0 40 40">
+                      <path class="linea1" d="M 8,8 L 32,32" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                      <path class="linea2" d="M 32,8 L 8,32" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                }
+              </div>
+
+            </div>
+          }
+        </div>
+        
+        <!-- Pie de la Cédula -->
+        <div class="pie-cedula">
+          <p class="aviso-cedula">
+            <strong>AVISO:</strong> Marque solo una opción. Votos múltiples o marcas adicionales anularán su voto.
+          </p>
+          <div class="sello-jne">
+            <span>JURADO NACIONAL DE ELECCIONES</span>
+            <span>REPÚBLICA DEL PERÚ</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Botón de Confirmación -->
+    @if (hasSelection()) {
+      <div class="confirm-box">
+        <p>✓ Candidato seleccionado: <strong>{{ getSelectedCandidateName() }}</strong></p>
+        
+        <div class="botones">
+          <button class="cancelar" (click)="clearSelection()">Cancelar</button>
+          <button class="confirmar" 
+                  [disabled]="submitting()"
+                  (click)="onConfirmVote()">
+            @if (submitting()) {
+              Procesando...
+            } @else {
+              CONFIRMAR VOTO
+            }
+          </button>
+        </div>
+      </div>
+    }
+  }
+
+</div>

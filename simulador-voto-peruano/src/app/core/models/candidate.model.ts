@@ -51,6 +51,7 @@ export interface CandidateMetadata {
   createdAt: string;
   updatedAt: string;
   verified: boolean;
+  listNumber?: string;  // Número de lista electoral (01, 02, 03...)
 }
 
 // Helper function to get category label in Spanish

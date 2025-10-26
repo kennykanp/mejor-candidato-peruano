@@ -38,6 +38,27 @@ export class CandidateCardComponent {
     return 'bg-red-50';
   }
 
+  getCategoryLabel(): string {
+    if (!this.candidate.evaluation) return 'Sin evaluar';
+    const score = this.candidate.evaluation.totalScore;
+    if (score >= 80) return 'Muy Bueno';
+    if (score >= 60) return 'Bueno';
+    if (score >= 40) return 'Alerta';
+    return 'No Recomendado';
+  }
+
+  getListNumber(): string {
+    if (this.candidate.metadata?.listNumber) {
+      return this.candidate.metadata.listNumber;
+    }
+    // Fallback: generar número basado en el índice del candidateId
+    const match = this.candidate.candidateId.match(/\d+/);
+    if (match) {
+      return match[0].padStart(2, '0');
+    }
+    return '01';
+  }
+
   onCardClick(): void {
     this.candidateSelected.emit(this.candidate.candidateId);
   }

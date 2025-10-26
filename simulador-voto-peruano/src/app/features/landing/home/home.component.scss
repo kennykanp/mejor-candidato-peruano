@@ -1,0 +1,271 @@
+/* Landing Page - Pantalla Inicial Elegante */
+
+.landing-container {
+  @apply min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100;
+  
+  display: flex;
+  flex-direction: column;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  
+  /* Fondo con textura sutil */
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.04) 0%, transparent 50%);
+}
+
+/* Encabezado Institucional */
+.header-institucional {
+  @apply bg-white shadow-md border-b-4 border-red-600 py-8 px-4;
+
+  .escudo-peru {
+    @apply flex justify-center mb-4;
+    
+    .escudo-icon {
+      @apply w-16 h-16 md:w-20 md:h-20 text-red-600;
+      filter: drop-shadow(0 2px 4px rgba(220, 38, 38, 0.3));
+    }
+  }
+
+  .titulos-oficiales {
+    @apply text-center;
+
+    h1 {
+      @apply text-xl md:text-2xl lg:text-3xl font-black text-gray-900 uppercase mb-2;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      @apply text-base md:text-lg lg:text-xl font-bold text-red-600 uppercase mb-2;
+      letter-spacing: 1px;
+    }
+
+    p {
+      @apply text-sm md:text-base text-gray-700 font-semibold;
+    }
+  }
+}
+
+/* Contenido Principal */
+.contenido-principal {
+  @apply flex-1 flex flex-col items-center justify-center px-4 py-12;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Información del Simulador */
+.info-simulador {
+  @apply text-center mb-12;
+
+  .icono-voto {
+    @apply text-8xl mb-6;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  }
+
+  h3 {
+    @apply text-3xl md:text-4xl font-black text-gray-900 mb-6;
+    letter-spacing: 1px;
+  }
+
+  .descripcion {
+    @apply text-lg md:text-xl text-gray-700 leading-relaxed mb-8 max-w-2xl;
+    line-height: 1.7;
+  }
+
+  .caracteristicas {
+    @apply flex flex-col md:flex-row gap-6 justify-center items-center;
+
+    .caracteristica {
+      @apply flex items-center gap-3 bg-white px-6 py-4 rounded-lg shadow-md;
+      transition: transform 0.2s ease, shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .icono {
+        @apply text-2xl;
+      }
+
+      span {
+        @apply font-semibold text-gray-800;
+      }
+    }
+  }
+}
+
+/* Botón Principal */
+.accion-principal {
+  @apply mb-12;
+
+  .btn-simular {
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-xl shadow-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-3xl;
+    
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    
+    &:hover {
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    .btn-contenido {
+      @apply flex items-center gap-6 px-8 py-6;
+
+      .icono-btn {
+        @apply text-4xl;
+        filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.3));
+      }
+
+      .texto-btn {
+        @apply flex flex-col items-start text-left;
+
+        .texto-principal {
+          @apply text-2xl font-black uppercase;
+          letter-spacing: 1px;
+        }
+
+        .texto-secundario {
+          @apply text-sm font-medium opacity-90 mt-1;
+        }
+      }
+    }
+  }
+}
+
+/* Información Adicional */
+.info-adicional {
+  @apply w-full max-w-4xl;
+
+  .aviso {
+    @apply flex items-center gap-3 bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-8;
+
+    .icono-info {
+      @apply text-2xl flex-shrink-0;
+    }
+
+    p {
+      @apply text-sm text-gray-700 leading-relaxed;
+    }
+  }
+
+  .estadisticas-rapidas {
+    @apply flex justify-center gap-8 md:gap-12;
+
+    .stat {
+      @apply text-center;
+
+      .numero {
+        @apply text-3xl md:text-4xl font-black text-blue-600 mb-1;
+      }
+
+      .label {
+        @apply text-sm font-semibold text-gray-600 uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+/* Footer */
+.footer-landing {
+  @apply bg-gray-100 py-4 px-4 text-center border-t border-gray-200;
+
+  p {
+    @apply text-xs text-gray-600;
+  }
+}
+
+/* Responsive Mobile */
+@media (max-width: 640px) {
+  .contenido-principal {
+    @apply px-6 py-8;
+  }
+
+  .info-simulador {
+    .icono-voto {
+      @apply text-6xl mb-4;
+    }
+
+    h3 {
+      @apply text-2xl mb-4;
+    }
+
+    .descripcion {
+      @apply text-base mb-6;
+    }
+
+    .caracteristicas {
+      @apply gap-4;
+
+      .caracteristica {
+        @apply px-4 py-3 w-full;
+      }
+    }
+  }
+
+  .accion-principal .btn-simular .btn-contenido {
+    @apply px-6 py-5 gap-4;
+
+    .icono-btn {
+      @apply text-3xl;
+    }
+
+    .texto-btn .texto-principal {
+      @apply text-xl;
+    }
+  }
+
+  .info-adicional .estadisticas-rapidas {
+    @apply gap-6;
+
+    .stat .numero {
+      @apply text-2xl;
+    }
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.info-simulador {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.accion-principal {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.info-adicional {
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Efecto de partículas flotantes (opcional) */
+.landing-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.03) 0%, transparent 20%);
+  pointer-events: none;
+  z-index: -1;
+}
