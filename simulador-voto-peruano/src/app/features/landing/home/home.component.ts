@@ -13,6 +13,7 @@ import { CandidateService } from '../../../core/services/candidate.service';
 export class HomeComponent implements OnInit {
   totalCandidatos = 0;
   totalVotos = 1247; // Mock inicial
+  menuOpen = false;
 
   constructor(
     private router: Router,
@@ -43,5 +44,26 @@ export class HomeComponent implements OnInit {
    */
   iniciarSimulacion(): void {
     this.router.navigate(['/cedula']);
+  }
+
+  /**
+   * Abrir/cerrar menú flotante
+   */
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  /**
+   * Cerrar menú
+   */
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+  /**
+   * Navegar a una ruta específica
+   */
+  goTo(path: string): void {
+    this.router.navigate([path]);
   }
 }

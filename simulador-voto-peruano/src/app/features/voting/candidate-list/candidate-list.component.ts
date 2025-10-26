@@ -18,6 +18,7 @@ export class CandidateListComponent implements OnInit {
   selectedCandidateId = signal<string | null>(null);
   error = signal<string | null>(null);
   submitting = signal<boolean>(false);
+  menuOpen = false;
 
   constructor(
     private candidateService: CandidateService,
@@ -171,6 +172,27 @@ export class CandidateListComponent implements OnInit {
    */
   regresarInicio(): void {
     this.router.navigate(['/']);
+  }
+
+  /**
+   * Abrir/cerrar menú flotante
+   */
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  /**
+   * Cerrar menú
+   */
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+  /**
+   * Navegar a una ruta específica
+   */
+  goTo(path: string): void {
+    this.router.navigate([path]);
   }
 }
 

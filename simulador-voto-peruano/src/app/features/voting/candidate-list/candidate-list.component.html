@@ -1,40 +1,29 @@
 <!-- Cédula Electoral Oficial Flotante -->
 <div class="cedula-oficial-container">
   
-  <!-- Encabezado Oficial JNE -->
-  <div class="encabezado-jne">
-    <div class="header-jne-content">
-      <!-- Escudo del Perú -->
-      <div class="escudo-peru">
-        <svg class="escudo-svg" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 3.6v5.22c0 4.52-3.13 8.75-8 9.82-4.87-1.07-8-5.3-8-9.82V7.78l8-3.6z"/>
-        </svg>
+  <!-- Menú Flotante -->
+  <div class="floating-menu" [class.open]="menuOpen">
+    <button class="menu-toggle" (click)="toggleMenu()">
+      @if (menuOpen) {
+        ✕
+      } @else {
+        ☰
+      }
+    </button>
+    
+    @if (menuOpen) {
+      <div class="menu-options">
+        <button class="menu-option" (click)="goTo('/'); closeMenu()">
+          🏠 Inicio
+        </button>
+        <button class="menu-option current">
+          🗳️ Votar
+        </button>
+        <button class="menu-option" (click)="goTo('/dashboard'); closeMenu()">
+          📊 Estadísticas
+        </button>
       </div>
-      
-      <!-- Títulos Oficiales -->
-      <div class="titulos-jne">
-        <h1 class="titulo-principal">JURADO NACIONAL DE ELECCIONES</h1>
-        <h2 class="titulo-secundario">ELECCIONES GENERALES 2026</h2>
-        <h3 class="titulo-cedula">CÉDULA DE SUFRAGIO</h3>
-        <p class="subtitulo">PRESIDENCIA Y VICEPRESIDENCIAS DE LA REPÚBLICA</p>
-      </div>
-
-      <!-- Información Adicional -->
-      <div class="info-oficial">
-        <div class="codigo-cedula">N° 001-2026-JNE</div>
-        <div class="fecha-eleccion">DOMINGO 11 DE ABRIL DE 2026</div>
-      </div>
-    </div>
-
-    <!-- Botón Regresar -->
-    <div class="nav-actions">
-      <button class="btn-regresar" (click)="regresarInicio()">
-        <svg class="icon-back" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-        </svg>
-        Regresar
-      </button>
-    </div>
+    }
   </div>
 
   <!-- Loading -->
