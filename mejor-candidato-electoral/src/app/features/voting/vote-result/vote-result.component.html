@@ -1,0 +1,214 @@
+<div class="result-container">
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando resultado...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="error-container">
+      <svg class="error-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="error-text">{{ error() }}</p>
+      <button class="retry-button" (click)="voteAgain()">
+        Volver a votar
+      </button>
+    </div>
+  }
+
+  <!-- Result Content -->
+  @if (!loading() && !error() && candidate(); as c) {
+    <!-- Success Header -->
+    <div class="success-header">
+      <svg class="success-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <h1 class="success-title">¡Voto Registrado!</h1>
+      <p class="success-subtitle">Aquí está la evaluación de tu candidato</p>
+    </div>
+
+    <!-- Candidate Info Card -->
+    <div class="candidate-info-card">
+      <div class="candidate-header">
+        <img [src]="c.photo" [alt]="c.fullName" class="candidate-photo" />
+        <div class="candidate-details">
+          <h2 class="candidate-name">{{ c.fullName }}</h2>
+          <p class="party-name">
+            <span class="party-dot" [style.background-color]="c.party.color"></span>
+            {{ c.party.name }}
+          </p>
+          @if (vicePresidents; as vps) {
+            <div class="vice-info">
+              <p class="vice-item">VP1: {{ vps.vice1?.fullName }}</p>
+              <p class="vice-item">VP2: {{ vps.vice2?.fullName }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Score Display -->
+    @if (c.evaluation; as evaluation) {
+      <div class="score-section">
+        <h3 class="section-title">Puntuación General</h3>
+        
+        <!-- Circular Progress -->
+        <div class="score-display">
+          <div class="score-circle">
+            <svg class="progress-ring" width="200" height="200">
+              <circle
+                class="progress-ring-background"
+                stroke="#e5e7eb"
+                stroke-width="12"
+                fill="transparent"
+                r="90"
+                cx="100"
+                cy="100"
+              />
+              <circle
+                class="progress-ring-progress"
+                [attr.stroke]="getScoreColor()"
+                stroke-width="12"
+                fill="transparent"
+                r="90"
+                cx="100"
+                cy="100"
+                [style.stroke-dasharray]="565.48"
+                [style.stroke-dashoffset]="565.48 - (565.48 * getScorePercentage() / 100)"
+              />
+            </svg>
+            <div class="score-content">
+              <span class="score-number">{{ evaluation.totalScore }}%</span>
+              <span class="score-label">Puntuación</span>
+            </div>
+          </div>
+          
+          <div class="score-interpretation">
+            <div class="category-badge" [ngClass]="getCategoryColorClass()">
+              {{ getCategoryLabel() }}
+            </div>
+            <div class="criteria-summary">
+              <div class="summary-item success">
+                <svg class="summary-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{{ getTrueCount() }} criterios cumplidos</span>
+              </div>
+              <div class="summary-item danger">
+                <svg class="summary-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                <span>{{ getFalseCount() }} criterios no cumplidos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criteria Breakdown -->
+      <div class="criteria-section">
+        <h3 class="section-title">Desglose de Criterios</h3>
+        <p class="section-description">Click en cada criterio para ver las fuentes y detalles</p>
+        
+        <div class="criteria-list">
+          @for (criterion of evaluation.criteria; track criterion.id) {
+            <div 
+              class="criterion-item"
+              [class.expanded]="isCriterionExpanded(criterion.id)"
+              (click)="toggleCriterion(criterion.id)"
+            >
+              <div class="criterion-header">
+                <div class="criterion-status" [class.fulfilled]="criterion.value">
+                  @if (criterion.value) {
+                    <svg class="status-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                  } @else {
+                    <svg class="status-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  }
+                </div>
+                <p class="criterion-question">{{ criterion.question }}</p>
+                <svg class="expand-icon" [class.rotated]="isCriterionExpanded(criterion.id)" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+              
+              @if (isCriterionExpanded(criterion.id)) {
+                <div class="criterion-details">
+                  @if (criterion.note) {
+                    <p class="criterion-note">{{ criterion.note }}</p>
+                  }
+                  @if (criterion.sources && criterion.sources.length > 0) {
+                    <div class="sources">
+                      <p class="sources-label">Fuentes:</p>
+                      @for (source of criterion.sources; track $index) {
+                        <a 
+                          [href]="source.url" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          class="source-link"
+                          (click)="$event.stopPropagation()"
+                        >
+                          <svg class="link-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                          {{ source.title }}
+                          @if (source.organization) {
+                            <span class="source-org">({{ source.organization }})</span>
+                          }
+                        </a>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Action Buttons -->
+    <div class="actions-section">
+      <button class="action-button primary" (click)="voteAgain()">
+        <svg class="button-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Votar de nuevo
+      </button>
+      
+      <button class="action-button secondary" (click)="shareResult()">
+        <svg class="button-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        Compartir resultado
+      </button>
+      
+      <button class="action-button secondary" (click)="viewStatistics()">
+        <svg class="button-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        Ver estadísticas
+      </button>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <svg class="disclaimer-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p>
+        Esta evaluación se basa en información pública disponible. 
+        <strong>Este simulador NO es oficial del JNE.</strong>
+        Te recomendamos investigar más sobre los candidatos antes de tu voto real.
+      </p>
+    </div>
+  }
+</div>
+
